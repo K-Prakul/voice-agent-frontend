@@ -37,7 +37,7 @@ async function startRecording() {
 
     document.getElementById("status").innerText = "Processing...";
 
-    const res = await fetch("http://localhost:8000/voice", {
+    const res = await fetch("https://voice-agent-backend-hb1t.onrender.com", {
       method: "POST",
       body: formData
     });
