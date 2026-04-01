@@ -37,26 +37,25 @@ async function startRecording() {
 
     document.getElementById("status").innerText = "Processing...";
 
-    const res = await fetch("https://voice-agent-backend-hb1t.onrender.com", {
-      method: "POST",
-      body: formData
-    });
+    const res = await fetch("https://voice-agent-backend-hb1t.onrender.com/voice", {
+  method: "POST",
+  body: formData
+});
 
-    const data = await res.json();
+if (!res.ok) {
+  console.error("API Error:", res.status);
+  return;
+}
 
-    document.getElementById("userText").innerText = data.user;
-    document.getElementById("botText").innerText = data.reply;
+const data = await res.json();
 
-    // play audio
-    const audioBlob = new Blob(
-    [Uint8Array.from(atob(data.audio), c => c.charCodeAt(0))],
-    { type: "audio/wav" }
-    );
+if (!data.audio) {
+  console.error("No audio received", data);
+  return;
+}
 
-    const audioUrl = URL.createObjectURL(audioBlob);
-
-    const audio = new Audio(audioUrl);
-    audio.play();
+const audio = new Audio(`data:audio/wav;base64,${data.audio}`);
+audio.play();
 
     document.getElementById("status").innerText = "Done";
   };
